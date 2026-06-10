@@ -1,6 +1,6 @@
 import * as xlsx from "xlsx";
 import { prisma } from "@/lib/prisma";
-import { importRowSchema, normalizeRow } from "@/lib/schemas";
+import { importRowSchema, normalizeRow, type ImportRow } from "@/lib/schemas";
 
 
 export interface ImportRowError {
@@ -9,7 +9,7 @@ export interface ImportRowError {
 }
 
 export interface ParsedImportResult {
-  articlesToCreate: Array<Record<string, string | undefined> & { projectId: string }>;
+  articlesToCreate: Array<ImportRow & { projectId: string }>;
   errors: ImportRowError[];
   successfulRows: number;
   failedRows: number;
